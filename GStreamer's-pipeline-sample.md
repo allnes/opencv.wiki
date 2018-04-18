@@ -13,7 +13,7 @@ You can use the apt package management tools to update your local package index.
 > ms: it is better to use ``` (triple backticks) for code blocks
 > ms: several following sections can be joined into a single command
 
-<pre> sudo apt install libgstreamer1.0-dev </pre>
+``` sudo apt install libgstreamer1.0-dev ```
 
 #### Install plugins
 <pre>sudo apt install gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev
@@ -26,10 +26,7 @@ sudo apt install libavcodec-dev</pre>
 
 #### Install VA-API library
 
-> ms: libva-dev should not be needed
-
-<pre>sudo apt install gstreamer1.0-vaapi
-sudo apt install libva-dev</pre>
+```sudo apt install gstreamer1.0-vaapi```
 
 ## Build sample
 

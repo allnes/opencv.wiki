@@ -7,9 +7,11 @@ You can use the apt package management tools to update your local package index.
 
 #### Install plugins
 <pre>sudo apt install gstreamer1.0-plugins-good
+sudo apt install libgstreamer-plugins-good1.0-dev
 sudo apt install gstreamer1.0-plugins-base
+sudo apt install libgstreamer1.0-dev 
 sudo apt install gstreamer1.0-plugins-bad
-sudo apt install gstreamer1.0-plugins-ugly</pre>
+sudo apt install libgstreamer-plugins-bad1.0-dev</pre>
 
 #### Install libav library
 <pre>sudo apt install gstreamer1.0-libav

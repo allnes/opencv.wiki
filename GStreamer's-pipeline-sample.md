@@ -17,3 +17,5 @@ sudo apt install libavcodec-dev</pre>
 #### Install VA-API library
 <pre>sudo apt install gstreamer1.0-vaapi
 sudo apt install libva-dev</pre>
+
+## Use sample

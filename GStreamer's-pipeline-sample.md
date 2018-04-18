@@ -36,7 +36,7 @@ sudo apt install libva-dev</pre>
 > ms: here should be noted that the application is part of OpenCV library and can be built with it
 > ms: WITH_FFMPEG=ON should be also added
 
-To build a sample you need to use an CMake with a parameter _BUILD_EXAMPLE_
+To build a sample you need to use an CMake with a parameter _BUILD_EXAMPLES_
 <pre>cmake -D BUILD_EXAMPLES=ON -D WITH_GSTREAMER=ON path_to_opencv_source
 make -j4</pre>
 

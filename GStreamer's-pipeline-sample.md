@@ -1,8 +1,18 @@
+> ms: title can be rephrased to more generic form, for example "Video decoding/encoding performance"
+> ms: some introduction should be added: what is this article about? what can we learn from it?
+
 ## Install libraries
+
+> ms: I think this and next section can be joined into single "Building benchmark tool"
+> ms: You should add a note with OS version on which experiments have been performed
 
 You can use the apt package management tools to update your local package index. Afterwards, you can download and install gstreamer's programs:
 
 #### Install GStreamer
+
+> ms: it is better to use ``` (triple backticks) for code blocks
+> ms: several following sections can be joined into a single command
+
 <pre> sudo apt install libgstreamer1.0-dev </pre>
 
 #### Install plugins
@@ -15,16 +25,26 @@ sudo apt install gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-dev</pre>
 sudo apt install libavcodec-dev</pre>
 
 #### Install VA-API library
+
+> ms: libva-dev should not be needed
+
 <pre>sudo apt install gstreamer1.0-vaapi
 sudo apt install libva-dev</pre>
 
 ## Build sample
+
+> ms: here should be noted that the application is part of OpenCV library and can be built with it
+> ms: WITH_FFMPEG=ON should be also added
+
 To build a sample you need to use an CMake with a parameter _BUILD_EXAMPLE_
 <pre>cmake -D BUILD_EXAMPLES=ON -D WITH_GSTREAMER=ON path_to_opencv_source
 make -j4</pre>
 
 
 ## Use sample
+
+> ms: I think it is not necessary to document all command-line options here
+
 Go to folder `path_to_opencv_build/bin/`
 
 Find executable file `example_cpp_gstreamer_pipeline`
@@ -47,3 +67,5 @@ To run the sample, you need to use the following keys:
 <pre>./example_cpp_gstreamer_pipeline -m=decode -p=gst-vaapi -fm -ct=avi -cd=h264 -f=morning.avi
 ./example_cpp_gstreamer_pipeline -m=encode -fps=24 -vr=4k -p=gst-libav -ct=mkv -cd=h265 -f=/doc/home_video.avi
 </pre>
+
+> ms: table with some results should be added

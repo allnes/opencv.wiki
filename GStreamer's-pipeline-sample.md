@@ -10,9 +10,6 @@ You can use the apt package management tools to update your local package index.
 
 #### Install GStreamer
 
-> ms: it is better to use ``` (triple backticks) for code blocks
-> ms: several following sections can be joined into a single command
-
 ``` sudo apt install libgstreamer1.0-dev ```
 
 #### Install plugins

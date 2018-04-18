@@ -13,7 +13,7 @@ sudo apt install libgstreamer-plugins-base1.0-dev
 sudo apt install gstreamer1.0-plugins-bad
 sudo apt install libgstreamer-plugins-bad1.0-dev</pre>
 
-#### Install libav library
+#### Install Libav (FFMpeg) library
 <pre>sudo apt install gstreamer1.0-libav
 sudo apt install libavcodec-dev</pre>
 

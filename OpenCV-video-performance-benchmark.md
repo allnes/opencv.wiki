@@ -1,6 +1,6 @@
 ## Introduction 
 
-
+This example shows the performance (frame per second) of video encoding and decoding for such libraries as FFmpeg and Intel libva (VA-API) 
 
 ## Install libraries
 

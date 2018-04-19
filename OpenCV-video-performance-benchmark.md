@@ -1,6 +1,6 @@
 ## Introduction 
 
-This example shows the performance (frame per second) of video encoding and decoding for such libraries as FFmpeg and Intel libva (VA-API).
+This example shows the performance (frame per second) of video encoding and decoding for such libraries as FFmpeg and Intel libva (VA-API). 
 More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://github.com/intel/intel-vaapi-driver).
 
 ## Install libraries
@@ -27,13 +27,13 @@ sudo apt install libavcodec-dev</pre>
 
 ```sudo apt install gstreamer1.0-vaapi```
 
-## Build sample
+## Building benchmark tool
 
 > ms: here should be noted that the application is part of OpenCV library and can be built with it
 > ms: WITH_FFMPEG=ON should be also added
 
 To build a sample you need to use an CMake with a parameter _BUILD_EXAMPLES_
-<pre>cmake -D BUILD_EXAMPLES=ON -D WITH_GSTREAMER=ON path_to_opencv_source
+<pre>cmake -D BUILD_EXAMPLES=ON -D WITH_GSTREAMER=ON -D WITH_FFMPEG=ON path_to_opencv_source
 make -j4</pre>
 
 

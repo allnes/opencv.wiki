@@ -3,7 +3,7 @@
 This example shows the performance (frame per second) of video encoding and decoding for such libraries as FFmpeg and Intel libva (VA-API). 
 More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://github.com/intel/intel-vaapi-driver).
 
-## Infrastructure for benchmark
+## Used infrastructure for benchmark
 
 | Unit type        | Value               |
 | ---------------- | ------------------- |

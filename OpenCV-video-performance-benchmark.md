@@ -34,10 +34,9 @@ sudo apt install libavcodec-dev</pre>
 
 ## Building benchmark tool
 
-> ms: here should be noted that the application is part of OpenCV library and can be built with it
-> ms: WITH_FFMPEG=ON should be also added
+This benchmark is part of the OpenCV library, so building a library is required to build the benchmark.
 
-To build a sample you need to use an CMake with a parameter _BUILD_EXAMPLES_
+To build a library with benchmark you need to use an CMake with a parameter _BUILD_EXAMPLES_, _WITH_GSTREAMER_, _WITH_FFMPEG_
 <pre>cmake -D BUILD_EXAMPLES=ON -D WITH_GSTREAMER=ON -D WITH_FFMPEG=ON path_to_opencv_source
 make -j4</pre>
 

@@ -3,10 +3,15 @@
 This example shows the performance (frame per second) of video encoding and decoding for such libraries as FFmpeg and Intel libva (VA-API). 
 More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://github.com/intel/intel-vaapi-driver).
 
-## Install libraries
+## Infrastructure for benchmark
 
-> ms: I think this and next section can be joined into single "Building benchmark tool"
-> ms: You should add a note with OS version on which experiments have been performed
+| Unit type        | Value               |
+| ---------------- | ------------------- |
+| Operating system | Ubuntu 17.10 64-bit |
+| CPU              | Intel Core i5-6600  |
+| iGPU             | Intel HD Graphics 530 <br> Skylake GT2 |
+
+## Install libraries
 
 You can use the apt package management tools to update your local package index. Afterwards, you can download and install gstreamer's programs:
 

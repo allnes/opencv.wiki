@@ -1,7 +1,10 @@
 ## Introduction 
 
-This example shows the performance (frame per second) of video encoding and decoding for such libraries as FFmpeg and Intel libva (VA-API). 
-More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://github.com/intel/intel-vaapi-driver).
+This example shows the performance (frame per second) of video encoding and decoding for such libraries as FFmpeg and Intel libva (VA-API). It is expected that Intel libva will be faster than FFmpeg.
+
+VAAPI (Video Acceleration API) is an open-source library and API specification, which provides access to graphics hardware acceleration capabilities for video processing. The following are currently supported in VAAPI for Intel graphics cards.
+
+More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://01.org/vaapi).
 
 ## Used infrastructure for benchmark
 

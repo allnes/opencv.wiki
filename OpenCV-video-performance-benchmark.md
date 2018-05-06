@@ -71,7 +71,7 @@ writer_ffmpeg  << frame;
 ## Table results
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 
-####Encode table result
+#### Encode table result
 'x' is not supported
 
 |       |      container     |      |       | mkv |      |       | mp4 |      |       | avi |      |       | mov |

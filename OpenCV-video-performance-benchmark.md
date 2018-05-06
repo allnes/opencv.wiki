@@ -45,30 +45,47 @@ make -j4</pre>
 
 
 ## Use sample
+#### Run custom pipeline
 
-> ms: I think it is not necessary to document all command-line options here
+Source code for custom pipeline [this](https://github.com/opencv/opencv/blob/master/samples/cpp/gstreamer_pipeline.cpp)
 
-Go to folder `path_to_opencv_build/bin/`
-
-Find executable file `example_cpp_gstreamer_pipeline`
-
-To run the sample, you need to use the following keys:
-
-| Keys             | What is it doing         | Supported parameters  | Default parameters   | 
-| ---------------- | ------------------------ | --------------------- | -------------------- |
-| -m --mode        | Select codeс type        | decode, encode        | -                    |
-| -p --pipeline    | Select a pipeline with a <br> specific plugin | default, gst-basic, <br> gst-vaapi, gst-libav, <br> ffmpeg  | default |
-| -ct --container  | Select container <br> to read/write | mp4, mov, avi, mkv | mp4 |
-| -cd --codec      | Selects a specific codec <br> for recording / reading | h264, h265, mpeg2, <br> mjpeg, vp8 | h264|
-| -f --file --path | path to the video file <br> for creating / reading | -  | -  |
-| -vr --resolution | select resolution video <br> for encoding | 720p, 1080p, 4k | 720p |
-| --fps            | select frame per seconds <br> for encoding | fps > 0 | 30 |
-| -fm --fast       | When this key is added, <br> measurements are taken <br> in fewer frames | -  | - |
-
-#### Example
-
+##### Example for run custom pipeline:
 <pre>./example_cpp_gstreamer_pipeline -m=decode -p=gst-vaapi -fm -ct=avi -cd=h264 -f=morning.avi
 ./example_cpp_gstreamer_pipeline -m=encode -fps=24 -vr=4k -p=gst-libav -ct=mkv -cd=h265 -f=/doc/home_video.avi
 </pre>
 
-> ms: table with some results should be added
+#### Example for default pipeline
+<pre>VideoCapture capture_gst(file_name, CAP_GSTREAMER);
+VideoCapture capture_ffmpeg(file_name, CAP_FFMPEG);
+
+VideoWriter writer_gst(file_name, CAP_GSTREAMER, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
+VideoWriter writer_ffmpeg(file_name, CAP_FFMPEG, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
+
+Mat frame;
+capture_gst    >> frame;
+capture_ffmpeg >> frame;
+writer_gst     << frame;
+writer_ffmpeg  << frame;
+</pre>
+
+## Table results
+In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
+
+####Encode table result
+'x' is not supported
+
+|       |      container     |      |       | mkv |      |       | mp4 |      |       | avi |      |       | mov |
+|:-----:|:------------------:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|
+| codec | library permission | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k |
+| mpeg2 |      gst-vaapi     |  207 |  123  |  x  |   x  |   x   |  x  |  225 |  123  |  x  |   x  |   x   |  x  |
+|       |       ffmpeg       |  242 |  106  |  x  |   x  |   x   |  x  |  244 |  106  |  27 |   x  |   x   |  x  |
+| mpeg4 |      gst-vaapi     |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
+|       |       ffmpeg       |  253 |  111  |  29 |   x  |   x   |  x  |  256 |  112  |  29 |  257 |  112  |  29 |
+|  h264 |      gst-vaapi     |  321 |  193  |  56 |  342 |  194  |  59 |  309 |  185  |  55 |  312 |  183  |  56 |
+|       |       ffmpeg       |  111 |   51  |  14 |  111 |   51  |  14 |  111 |   51  |  14 |  111 |   51  |  14 |
+|  h265 |      gst-vaapi     |  119 |   69  |  23 |  118 |   70  |  22 |   x  |   x   |  x  |  116 |   69  |  22 |
+|       |       ffmpeg       |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
+| mjpeg |      gst-vaapi     |  462 |  216  |  59 |  415 |  223  |  58 |  447 |  252  |  58 |  416 |  225  |  57 |
+|       |       ffmpeg       |  160 |   72  |  18 |  161 |   72  |  19 |  162 |   72  |  19 |  161 |   72  |  19 |
+|  vp8  |      gst-vaapi     |  165 |  124  |  36 |  157 |  108  |  37 |  162 |  115  |  37 |  161 |  110  |  37 |
+|       |       ffmpeg       |  28  |   12  |  3  |   x  |   x   |  x  |  28  |   12  |  3  |  28  |   12  |  3  |

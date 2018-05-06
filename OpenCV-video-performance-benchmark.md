@@ -76,7 +76,7 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 
 |       |      container     |      |       | mkv |      |       | mp4 |      |       | avi |      |       | mov |
 |:-----:|:------------------:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|
-| codec | permission library | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k |
+| codec |  pipeline library  | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k |
 | mpeg2 |      gst-vaapi     |  417 |  198  |  66 |  739 |  363  | 102 |  734 |  362  | 101 |  738 |  365  | 102 |
 |       |       ffmpeg       |  549 |  244  |  69 |  593 |  258  |  69 |  547 |  244  |  69 |  592 |  258  |  69 |
 | mpeg4 |      gst-vaapi     |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
@@ -95,7 +95,7 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 
 |       |      container     |      |       | mkv |      |       | mp4 |      |       | avi |      |       | mov |
 |:-----:|:------------------:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|
-| codec | permission library | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k |
+| codec |  pipeline  library | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k |
 | mpeg2 |      gst-vaapi     |  207 |  123  |  x  |   x  |   x   |  x  |  225 |  123  |  x  |   x  |   x   |  x  |
 |       |       ffmpeg       |  242 |  106  |  x  |   x  |   x   |  x  |  244 |  106  |  27 |   x  |   x   |  x  |
 | mpeg4 |      gst-vaapi     |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |

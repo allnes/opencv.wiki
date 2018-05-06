@@ -71,8 +71,27 @@ writer_ffmpeg  << frame;
 ## Table results
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 
+#### Decode table result
+'x' - is not supported pipeline
+
+|       |      container     |      |       | mkv |      |       | mp4 |      |       | avi |      |       | mov |
+|:-----:|:------------------:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|
+| codec | library permission | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k |
+| mpeg2 |      gst-vaapi     |  417 |  198  |  66 |  739 |  363  | 102 |  734 |  362  | 101 |  738 |  365  | 102 |
+|       |       ffmpeg       |  549 |  244  |  69 |  593 |  258  |  69 |  547 |  244  |  69 |  592 |  258  |  69 |
+| mpeg4 |      gst-vaapi     |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
+|       |       ffmpeg       |  751 |  321  |  82 |  763 |  325  |  82 |  754 |  322  |  82 |  762 |  325  |  82 |
+|  h264 |      gst-vaapi     |  138 |   59  |  20 |  753 |  376  | 102 |  746 |  374  | 102 |  756 |  375  | 102 |
+|       |       ffmpeg       |  493 |  158  |  68 |  556 |  169  |  68 |  500 |  159  |  69 |  558 |  169  |  68 |
+|  h265 |      gst-vaapi     |  129 |   66  |  22 |  775 |  391  | 103 |   x  |   x   |  x  |  761 |  388  | 105 |
+|       |       ffmpeg       |  543 |  255  |  77 |  552 |  256  |  76 |   x  |   x   |  x  |  554 |  254  |  77 |
+| mjpeg |      gst-vaapi     |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
+|       |       ffmpeg       |  421 |  188  |  51 |  422 |  190  |  51 |  424 |  190  |  51 |  422 |  190  |  51 |
+|  vp8  |      gst-vaapi     |  187 |   68  |  19 |   x  |   x   |  x  |  774 |  386  | 105 |  769 |  387  | 106 |
+|       |       ffmpeg       |  712 |  309  |  81 |   x  |   x   |  x  |  715 |  309  |  82 |  738 |  316  |  81 |
+
 #### Encode table result
-'x' is not supported
+'x' - is not supported pipeline
 
 |       |      container     |      |       | mkv |      |       | mp4 |      |       | avi |      |       | mov |
 |:-----:|:------------------:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|

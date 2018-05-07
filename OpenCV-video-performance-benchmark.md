@@ -85,21 +85,12 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |    <b>ffmpeg     |   258  | <b>325 |   169  |   256  | <b>190 |  x  |
 |       boost      |   1.4  |    x   |   2.2  |   1.5  |    x   |  x  |
 
+|     container    |   avi  |        |        |      |        |        |
+|:----------------:|:------:|:------:|:------:|:----:|:------:|:------:|
+| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  | h265 |  mjpeg |   vp8  |
+|     gst-vaapi    | <b>362 |    x   | <b>374 |   x  |    x   | <b>386 |
+|      ffmpeg      |   244  | <b>322 |   159  |   x  | <b>190 |   309  |
+|       boost      |   1.5  |    x   |   2.4  |   x  |    x   |   1.3  |
+
 #### Encode table result
 'x' - is not supported pipeline
-
-|       |  container |  mkv  |  mp4  |  avi  |
-|:-----:|:----------:|:-----:|:-----:|:-----:|
-| codec |  pipeline  |       |       |       |
-| mpeg2 |  gst-vaapi |  123  |   x   |  123  |
-|       |   ffmpeg   |  106  |   x   |  106  |
-| mpeg4 |  gst-vaapi |   x   |   x   |   x   |
-|       |   ffmpeg   |  111  |   x   |  112  |
-|  h264 |  gst-vaapi |  193  |  194  |  185  |
-|       |   ffmpeg   |   51  |   51  |   51  |
-|  h265 |  gst-vaapi |   69  |   70  |   x   |
-|       |   ffmpeg   |   x   |   x   |   x   |
-| mjpeg |  gst-vaapi |  216  |  223  |  252  |
-|       |   ffmpeg   |   72  |   72  |   72  |
-|  vp8  |  gst-vaapi |  124  |  108  |  115  |
-|       |   ffmpeg   |   12  |   x   |   12  |

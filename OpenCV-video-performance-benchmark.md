@@ -71,22 +71,12 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 #### Decode table result
 'x' - is not supported pipeline
 
-
-|       | container  |  mkv  |  mp4  |  avi  |
-|:-----:|:----------:|:-----:|:-----:|:-----:|
-| codec |  pipeline  |       |       |       |
-| mpeg2 |  gst-vaapi |  198  |  363  |  362  |
-|       |   ffmpeg   |  244  |  258  |  244  |
-| mpeg4 |  gst-vaapi |   x   |   x   |   x   |
-|       |   ffmpeg   |  321  |  325  |  322  |
-|  h264 |  gst-vaapi |   59  |  376  |  374  |
-|       |   ffmpeg   |  158  |  169  |  159  |
-|  h265 |  gst-vaapi |   66  |  391  |   x   |
-|       |   ffmpeg   |  255  |  256  |   x   |
-| mjpeg |  gst-vaapi |   x   |   x   |   x   |
-|       |   ffmpeg   |  188  |  190  |  190  |
-|  vp8  |  gst-vaapi |   68  |   x   |  386  |
-|       |   ffmpeg   |  309  |   x   |  309  |
+|     container    |   mkv  |        |        |        |        |        |
+|:----------------:|:------:|:------:|:------:|:------:|:------:|:------:|
+| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg |   vp8  |
+|     gst-vaapi    |   198  |    x   |   59   |   66   |    x   |   68   |
+|      ffmpeg      | <b>244 | <b>321 | <b>158 | <b>255 | <b>188 | <b>309 |
+|       boost      |  0.81  |    x   |  0.37  |  0.26  |    x   |  0.22  |
 
 #### Encode table result
 'x' - is not supported pipeline

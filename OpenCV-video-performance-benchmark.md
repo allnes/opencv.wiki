@@ -35,9 +35,8 @@ sudo apt install gstreamer1.0-vaapi
 
 ## Building benchmark tool
 
-This benchmark is part of the OpenCV library, so building a library is required to build the benchmark.
+This benchmark is part of the OpenCV library, so building a library is required to build the benchmark  with a parameter _BUILD_EXAMPLES_, _WITH_GSTREAMER_, _WITH_FFMPEG_
 
-To build a library with benchmark you need to use an CMake with a parameter _BUILD_EXAMPLES_, _WITH_GSTREAMER_, _WITH_FFMPEG_
 <pre>cmake -D BUILD_EXAMPLES=ON -D WITH_GSTREAMER=ON -D WITH_FFMPEG=ON path_to_opencv_source
 make -j4</pre>
 
@@ -127,4 +126,4 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |     <b>ffmpeg    |   106  | <b>112 |   51   |   x  |   72   |   12   |
 |       boost      |   1.2  |    x   |   3.6  |   x  |   3.5  |   9.6  |
 
-**Conclusions:** hardware encoding and decoding on Intel's iGPU are in most cases better than encoding the FFmpeg library (If libraries support the decoding and the encoding type)
+**Conclusions:** hardware encoding and decoding on Intel's iGPU are in most cases better than encoding and decoding the FFmpeg library (If libraries support the decoding and the encoding type)

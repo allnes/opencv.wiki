@@ -75,14 +75,14 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:------:|
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg |   vp8  |
 |     gst-vaapi    |   198  |    x   |   59   |   66   |    x   |   68   |
-|      ffmpeg      | <b>244 | <b>321 | <b>158 | <b>255 | <b>188 | <b>309 |
+|    <b>ffmpeg     | <b>244 | <b>321 | <b>158 | <b>255 | <b>188 | <b>309 |
 |       boost      |  0.81  |    x   |  0.37  |  0.26  |    x   |  0.22  |
 
 |     container    |   mp4  |        |        |        |        |     |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
 |     gst-vaapi    | <b>363 |    x   | <b>376 | <b>391 |    x   |  x  |
-|      ffmpeg      |   258  | <b>325 |   169  |   256  | <b>190 |  x  |
+|    <b>ffmpeg     |   258  | <b>325 |   169  |   256  | <b>190 |  x  |
 |       boost      |   1.4  |    x   |   2.2  |   1.5  |    x   |  x  |
 
 #### Encode table result

@@ -102,3 +102,16 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |     <b>ffmpeg    |   106  | <b>111 |   51   |   x   |   72   |   12   |
 |       boost      |   1.2  |    x   |   3.8  |   x   |    3   |  10.3  |
 
+|     container    |  mp4  |       |        |       |        |        |
+|:----------------:|:-----:|:-----:|:------:|:-----:|:------:|:------:|
+| pipeline \ codec | mpeg2 | mpeg4 |  h264  |  h265 |  mjpeg |   vp8  |
+|     gst-vaapi    |   x   |   x   | <b>194 | <b>70 | <b>223 | <b>108 |
+|     <b>ffmpeg    |   x   |   x   |   51   |   x   |   72   |    x   |
+|       boost      |   x   |   x   |   3.8  |   x   |   3.1  |    x   |
+
+|     container    |   avi  |        |        |      |        |        |
+|:----------------:|:------:|:------:|:------:|:----:|:------:|:------:|
+| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  | h265 |  mjpeg |   vp8  |
+|     gst-vaapi    | <b>123 |    x   | <b>185 |   x  | <b>252 | <b>115 |
+|     <b>ffmpeg    |   106  | <b>112 |   51   |   x  |   72   |   12   |
+|       boost      |   1.2  |    x   |   3.6  |   x  |   3.5  |   9.6  |

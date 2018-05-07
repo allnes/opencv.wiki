@@ -126,3 +126,5 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |     gst-vaapi    | <b>123 |    x   | <b>185 |   x  | <b>252 | <b>115 |
 |     <b>ffmpeg    |   106  | <b>112 |   51   |   x  |   72   |   12   |
 |       boost      |   1.2  |    x   |   3.6  |   x  |   3.5  |   9.6  |
+
+**Conclusions:** hardware encoding and decoding on Intel's iGPU are in most cases better than encoding the FFmpeg library (If libraries support the decoding and the encoding type)

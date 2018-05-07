@@ -71,37 +71,38 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 #### Decode table result
 'x' - is not supported pipeline
 
-|       |      container     |      |       | mkv |      |       | mp4 |      |       | avi |      |       | mov |
-|:-----:|:------------------:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|
-| codec |  pipeline library  | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k |
-| mpeg2 |      gst-vaapi     |  417 |  198  |  66 |  739 |  363  | 102 |  734 |  362  | 101 |  738 |  365  | 102 |
-|       |       ffmpeg       |  549 |  244  |  69 |  593 |  258  |  69 |  547 |  244  |  69 |  592 |  258  |  69 |
-| mpeg4 |      gst-vaapi     |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
-|       |       ffmpeg       |  751 |  321  |  82 |  763 |  325  |  82 |  754 |  322  |  82 |  762 |  325  |  82 |
-|  h264 |      gst-vaapi     |  138 |   59  |  20 |  753 |  376  | 102 |  746 |  374  | 102 |  756 |  375  | 102 |
-|       |       ffmpeg       |  493 |  158  |  68 |  556 |  169  |  68 |  500 |  159  |  69 |  558 |  169  |  68 |
-|  h265 |      gst-vaapi     |  129 |   66  |  22 |  775 |  391  | 103 |   x  |   x   |  x  |  761 |  388  | 105 |
-|       |       ffmpeg       |  543 |  255  |  77 |  552 |  256  |  76 |   x  |   x   |  x  |  554 |  254  |  77 |
-| mjpeg |      gst-vaapi     |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
-|       |       ffmpeg       |  421 |  188  |  51 |  422 |  190  |  51 |  424 |  190  |  51 |  422 |  190  |  51 |
-|  vp8  |      gst-vaapi     |  187 |   68  |  19 |   x  |   x   |  x  |  774 |  386  | 105 |  769 |  387  | 106 |
-|       |       ffmpeg       |  712 |  309  |  81 |   x  |   x   |  x  |  715 |  309  |  82 |  738 |  316  |  81 |
+
+|       | container  |  mkv  |  mp4  |  avi  |
+|:-----:|:----------:|:-----:|:-----:|:-----:|
+| codec |  pipeline  |       |       |       |
+| mpeg2 |  gst-vaapi |  198  |  363  |  362  |
+|       |   ffmpeg   |  244  |  258  |  244  |
+| mpeg4 |  gst-vaapi |   x   |   x   |   x   |
+|       |   ffmpeg   |  321  |  325  |  322  |
+|  h264 |  gst-vaapi |   59  |  376  |  374  |
+|       |   ffmpeg   |  158  |  169  |  159  |
+|  h265 |  gst-vaapi |   66  |  391  |   x   |
+|       |   ffmpeg   |  255  |  256  |   x   |
+| mjpeg |  gst-vaapi |   x   |   x   |   x   |
+|       |   ffmpeg   |  188  |  190  |  190  |
+|  vp8  |  gst-vaapi |   68  |   x   |  386  |
+|       |   ffmpeg   |  309  |   x   |  309  |
 
 #### Encode table result
 'x' - is not supported pipeline
 
-|       |      container     |      |       | mkv |      |       | mp4 |      |       | avi |      |       | mov |
-|:-----:|:------------------:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|:----:|:-----:|:---:|
-| codec |  pipeline  library | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k | 720p | 1080p |  4k |
-| mpeg2 |      gst-vaapi     |  207 |  123  |  x  |   x  |   x   |  x  |  225 |  123  |  x  |   x  |   x   |  x  |
-|       |       ffmpeg       |  242 |  106  |  x  |   x  |   x   |  x  |  244 |  106  |  27 |   x  |   x   |  x  |
-| mpeg4 |      gst-vaapi     |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
-|       |       ffmpeg       |  253 |  111  |  29 |   x  |   x   |  x  |  256 |  112  |  29 |  257 |  112  |  29 |
-|  h264 |      gst-vaapi     |  321 |  193  |  56 |  342 |  194  |  59 |  309 |  185  |  55 |  312 |  183  |  56 |
-|       |       ffmpeg       |  111 |   51  |  14 |  111 |   51  |  14 |  111 |   51  |  14 |  111 |   51  |  14 |
-|  h265 |      gst-vaapi     |  119 |   69  |  23 |  118 |   70  |  22 |   x  |   x   |  x  |  116 |   69  |  22 |
-|       |       ffmpeg       |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |   x  |   x   |  x  |
-| mjpeg |      gst-vaapi     |  462 |  216  |  59 |  415 |  223  |  58 |  447 |  252  |  58 |  416 |  225  |  57 |
-|       |       ffmpeg       |  160 |   72  |  18 |  161 |   72  |  19 |  162 |   72  |  19 |  161 |   72  |  19 |
-|  vp8  |      gst-vaapi     |  165 |  124  |  36 |  157 |  108  |  37 |  162 |  115  |  37 |  161 |  110  |  37 |
-|       |       ffmpeg       |  28  |   12  |  3  |   x  |   x   |  x  |  28  |   12  |  3  |  28  |   12  |  3  |
+|       |  container |  mkv  |  mp4  |  avi  |
+|:-----:|:----------:|:-----:|:-----:|:-----:|
+| codec |  pipeline  |       |       |       |
+| mpeg2 |  gst-vaapi |  123  |   x   |  123  |
+|       |   ffmpeg   |  106  |   x   |  106  |
+| mpeg4 |  gst-vaapi |   x   |   x   |   x   |
+|       |   ffmpeg   |  111  |   x   |  112  |
+|  h264 |  gst-vaapi |  193  |  194  |  185  |
+|       |   ffmpeg   |   51  |   51  |   51  |
+|  h265 |  gst-vaapi |   69  |   70  |   x   |
+|       |   ffmpeg   |   x   |   x   |   x   |
+| mjpeg |  gst-vaapi |  216  |  223  |  252  |
+|       |   ffmpeg   |   72  |   72  |   72  |
+|  vp8  |  gst-vaapi |  124  |  108  |  115  |
+|       |   ffmpeg   |   12  |   x   |   12  |

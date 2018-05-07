@@ -8,8 +8,6 @@ In this experiment, two libraries (Intel libva (VA-API) and FFmpeg) are compared
 
 More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://01.org/vaapi).
 
-
-
 ## Install libraries
 
 You can use the apt package management tools to update your local package index. Afterwards, you can download and install gstreamer's programs:
@@ -56,7 +54,7 @@ What are the pipelines?
 |  default  |         opencv's default pipeline         |          opencv's default pipeline          |
 | gst-basic | src -> matroskademux -> decodebin -> sink |       src -> x265enc -> qtmux -> sink       |
 | gst-vaapi |  src -> qtdemux -> vaapidecodebin -> sink |  src -> vaapih264enc -> matroskamux -> sink |
-| gst-libav |   src -> avidemux  -> avdec_vp8 -> sink   | src -> avenc_mpeg2video -> avidemux -> sink |
+| gst-libav |   src -> avidemux  -> avdec_vp8 -> sink   | src -> avenc_mpeg2video -> avimux -> sink |
 |   ffmpeg  |          opencv's ffmpeg pipeline         |           opencv's ffmpeg pipeline          |
 
 ##### Example for run custom pipeline:

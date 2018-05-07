@@ -89,8 +89,9 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |:----------------:|:------:|:------:|:------:|:----:|:------:|:------:|
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  | h265 |  mjpeg |   vp8  |
 |     gst-vaapi    | <b>362 |    x   | <b>374 |   x  |    x   | <b>386 |
-|      ffmpeg      |   244  | <b>322 |   159  |   x  | <b>190 |   309  |
+|    <b>ffmpeg     |   244  | <b>322 |   159  |   x  | <b>190 |   309  |
 |       boost      |   1.5  |    x   |   2.4  |   x  |    x   |   1.3  |
 
 #### Encode table result
 'x' - is not supported pipeline
+

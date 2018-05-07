@@ -1,12 +1,18 @@
 ## Introduction 
 
-This example shows the performance (frame per second) of video encoding and decoding for such libraries as FFmpeg and Intel libva (VA-API). It is expected that Intel libva will be faster than FFmpeg.
+In this experiment, two libraries (Intel libva (VA-API) and FFmpeg) are compared for encoding and decoding performance using GStreamer plug-ins.
 
 VAAPI (Video Acceleration API) is an open-source library and API specification, which provides access to graphics hardware acceleration capabilities for video processing. The following are currently supported in VAAPI for Intel graphics cards.
 
 More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://01.org/vaapi).
 
-## Used infrastructure for benchmark
+
+
+## Install libraries
+
+You can use the apt package management tools to update your local package index. Afterwards, you can download and install gstreamer's programs:
+
+#### Used infrastructure for benchmark
 
 | Unit type        | Value               |
 | ---------------- | ------------------- |
@@ -14,26 +20,17 @@ More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://01
 | CPU              | Intel Core i5-6600  |
 | iGPU             | Intel HD Graphics 530 <br> Skylake GT2 |
 
-## Install libraries
-
-You can use the apt package management tools to update your local package index. Afterwards, you can download and install gstreamer's programs:
-
-#### Install GStreamer
-
-``` sudo apt install libgstreamer1.0-dev ```
-
-#### Install plugins
-<pre>sudo apt install gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev
+#### Install GStreamer plugins
+<pre>sudo apt install libgstreamer1.0-dev
+sudo apt install gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev
 sudo apt install gstreamer1.0-plugins-base libgstreamer-plugins-base1.0-dev
-sudo apt install gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-dev</pre>
+sudo apt install gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-dev
+sudo apt install gstreamer1.0-libav
+sudo apt install gstreamer1.0-vaapi
+</pre>
 
 #### Install Libav (FFmpeg) library
-<pre>sudo apt install gstreamer1.0-libav
-sudo apt install libavcodec-dev</pre>
-
-#### Install VA-API library
-
-```sudo apt install gstreamer1.0-vaapi```
+```sudo apt install libavcodec-dev```
 
 ## Building benchmark tool
 

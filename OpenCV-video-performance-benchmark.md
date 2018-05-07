@@ -49,6 +49,16 @@ make -j4</pre>
 
 Source code for custom pipeline [this](https://github.com/opencv/opencv/blob/master/samples/cpp/gstreamer_pipeline.cpp)
 
+What are the pipelines?
+
+|    name   |              decode pipeline              |               encode pipeline               |
+|:---------:|:-----------------------------------------:|:-------------------------------------------:|
+|  default  |         opencv's default pipeline         |          opencv's default pipeline          |
+| gst-basic | src -> matroskademux -> decodebin -> sink |       src -> x265enc -> qtmux -> sink       |
+| gst-vaapi |  src -> qtdemux -> vaapidecodebin -> sink |  src -> vaapih264enc -> matroskamux -> sink |
+| gst-libav |   src -> avidemux  -> avdec_vp8 -> sink   | src -> avenc_mpeg2video -> avidemux -> sink |
+|   ffmpeg  |          opencv's ffmpeg pipeline         |           opencv's ffmpeg pipeline          |
+
 ##### Example for run custom pipeline:
 <pre>./example_cpp_gstreamer_pipeline -m=decode -p=gst-vaapi -fm -ct=avi -cd=h264 -f=morning.avi
 ./example_cpp_gstreamer_pipeline -m=encode -fps=24 -vr=4k -p=gst-libav -ct=mkv -cd=h265 -f=/doc/home_video.avi

@@ -17,7 +17,8 @@ You can use the apt package management tools to update your local package index.
 | Unit type        | Value               |
 | ---------------- | ------------------- |
 | Operating system | Ubuntu 17.10 64-bit |
-| CPU              | Intel Core i5-6600  |
+| RAM              | Ubuntu 17.10 64-bit |
+| CPU              | 16Gb                |
 | iGPU             | Intel HD Graphics 530 <br> Skylake GT2 |
 
 #### Install GStreamer plugins
@@ -68,7 +69,7 @@ writer_ffmpeg  << frame;
 ## Table results
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 
-#### Decode table result
+#### Decode tables result
 'x' - is not supported pipeline
 
 |     container    |   mkv  |        |        |        |        |        |
@@ -92,7 +93,7 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |    <b>ffmpeg     |   244  | <b>322 |   159  |   x  | <b>190 |   309  |
 |       boost      |   1.5  |    x   |   2.4  |   x  |    x   |   1.3  |
 
-#### Encode table result
+#### Encode tables result
 'x' - is not supported pipeline
 
 |     container    |   mkv  |        |        |       |        |        |

@@ -17,9 +17,9 @@ You can use the apt package management tools to update your local package index.
 | Unit type        | Value               |
 | ---------------- | ------------------- |
 | Operating system | Ubuntu 17.10 64-bit |
-| RAM              | Ubuntu 17.10 64-bit |
-| CPU              | 16Gb                |
-| iGPU             | Intel HD Graphics 530 <br> Skylake GT2 |
+| RAM              | 16Gb                |
+| CPU              | Intel® Core™ i5-6600 CPU @ 3.30GHz × 4 |
+| iGPU             | Intel® HD Graphics 530 (Skylake GT2) |
 
 #### Install GStreamer plugins
 <pre>sudo apt install libgstreamer1.0-dev

@@ -95,3 +95,10 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 #### Encode table result
 'x' - is not supported pipeline
 
+|     container    |   mkv  |        |        |       |        |        |
+|:----------------:|:------:|:------:|:------:|:-----:|:------:|:------:|
+| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265 |  mjpeg |   vp8  |
+|     gst-vaapi    | <b>123 |    x   | <b>193 | <b>69 | <b>216 | <b>124 |
+|     <b>ffmpeg    |   106  | <b>111 |   51   |   x   |   72   |   12   |
+|       boost      |   1.2  |    x   |   3.8  |   x   |    3   |  10.3  |
+

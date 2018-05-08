@@ -83,6 +83,36 @@ Used video resolution - 1920x1080.
 
 **yes** - supported by; **+/-** - requires further experiments; **no** - not supported
 
+#### Decode - MKV container
+
+| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
+|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
+|      default     |  yes  |  yes  |  yes |  yes |  yes  | yes |
+|     gst-basic    |  yes  |  yes  |  yes |  yes |  yes  | yes |
+|     gst-libav    |  yes  |  yes  |  yes |  yes |   no  | yes |
+|     gst-vaapi    |  yes  |   no  |  yes |  yes |   no  | yes |
+|      ffmpeg      |  yes  |  yes  |  yes |  yes |  yes  | yes |
+
+#### Decode - MP4\MOV container
+
+| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg |         vp8         |
+|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:-------------------:|
+|      default     |  yes  |  yes  |  yes |  yes |  yes  |  no(mp4) \ yes(mov) |
+|     gst-basic    |  yes  |  yes  |  yes |  yes |  yes  |  no(mp4) \ yes(mov) |
+|     gst-libav    |  yes  |  yes  |  yes |  yes |  yes  |  no(mp4) \ yes(mov) |
+|     gst-vaapi    |  yes  |   no  |  yes |  yes |   no  |  no(mp4) \ yes(mov) |
+|      ffmpeg      |  yes  |  yes  |  yes |  yes |  yes  |  no(mp4) \ yes(mov) |
+
+#### Decode - AVI container
+
+| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
+|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
+|      default     |  yes  |  yes  |  yes |  no  |  yes  | yes |
+|     gst-basic    |  yes  |  yes  |  yes |  no  |  yes  | yes |
+|     gst-libav    |  yes  |  yes  |  yes |  no  |  yes  | yes |
+|     gst-vaapi    |  yes  |   no  |  yes |  no  |   no  | yes |
+|      ffmpeg      |  yes  |  yes  |  yes |  no  |  yes  | yes |
+
 #### Encode - MKV container
 
 | pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |

@@ -115,6 +115,8 @@ Used video resolution - 1920x1080.
 
 ### Decode tables result
 
+boost = fps(gst-vaapi) / fps(ffmpeg)
+
 #### MKV container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg |   vp8  |
@@ -140,6 +142,8 @@ Used video resolution - 1920x1080.
 |       boost      |   1.5  |    x   |   2.4  |   x  |    x   |   1.3  |
 
 ### Encode tables result
+
+boost = fps(gst-vaapi) / fps(ffmpeg)
 
 #### MKV container
 

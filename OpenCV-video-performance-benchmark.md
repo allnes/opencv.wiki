@@ -79,8 +79,43 @@ writer_ffmpeg  << frame;
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 Used video resolution - 1920x1080.
 
+### Encode support tables
+
+'yes' - supported by
+'+/-' - requires further experiments
+'no'  - not supported
+
+#### MKV container
+
+| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
+|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
+|      default     |  yes  |  yes  |  yes |  +/- |  yes  | yes |
+|     gst-basic    |  yes  |  +/-  |  yes |  yes |  yes  | yes |
+|     gst-libav    |  yes  |  yes  |  no  |  no  |  yes  |  no |
+|     gst-vaapi    |  yes  |  +/-  |  yes |  yes |  yes  | yes |
+|      ffmpeg      |  yes  |  yes  |  +/- |  +/- |  yes  | yes |
+
+#### MP4\MOV container
+
+| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
+|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
+|      default     |   no  |  +/-  |  +/- |  +/- |  +/-  | +/- |
+|     gst-basic    |   no  |  +/-  |  yes |  yes |  yes  | yes |
+|     gst-libav    |   no  |  yes  |  no  |  no  |  yes  |  no |
+|     gst-vaapi    |   no  |  +/-  |  yes |  yes |  yes  | yes |
+|      ffmpeg      |   no  |  +/-  |  yes |  +/- |  yes  | +/- |
+
+#### AVI container
+
+| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
+|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
+|      default     |  yes  |  yes  |  yes |  no  |  yes  | yes |
+|     gst-basic    |  yes  |  +/-  |  yes |  no  |  yes  | yes |
+|     gst-libav    |  yes  |  yes  |  no  |  no  |  yes  |  no |
+|     gst-vaapi    |  yes  |  +/-  |  yes |  no  |  yes  | yes |
+|      ffmpeg      |  yes  |  yes  |  yes |  no  |  yes  | yes |
+
 ### Decode tables result
-'x' - is not supported pipeline
 
 #### MKV container
 
@@ -90,7 +125,7 @@ Used video resolution - 1920x1080.
 |    <b>ffmpeg     | <b>244 | <b>321 | <b>158 | <b>255 | <b>188 | <b>309 |
 |       boost      |  0.81  |    x   |  0.37  |  0.26  |    x   |  0.22  |
 
-#### MP4 container
+#### MP4\MOV container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
@@ -107,7 +142,6 @@ Used video resolution - 1920x1080.
 |       boost      |   1.5  |    x   |   2.4  |   x  |    x   |   1.3  |
 
 ### Encode tables result
-'x' - is not supported pipeline
 
 #### MKV container
 
@@ -118,7 +152,7 @@ Used video resolution - 1920x1080.
 |       boost      |   1.2  |    x   |   3.8  |   x   |    3   |  10.3  |
 
 
-#### MP4 container
+#### MP4\MOV container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|

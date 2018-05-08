@@ -1,10 +1,10 @@
 ## Introduction 
 
-In this experiment, two libraries (Intel libva (VA-API) and FFmpeg) are compared for encoding and decoding performance using GStreamer plug-ins.
+In this experiment, two libraries (Libva (VA-API) and FFmpeg) are compared for encoding and decoding performance using GStreamer plug-ins.
 
 **FFmpeg** is a free software project, the product of which is a vast software suite of libraries and programs for handling video, audio, and other multimedia files and streams.
 
-**VAAPI (Video Acceleration API)** is an open-source library and API specification, which provides access to graphics hardware acceleration capabilities for video processing. The following are currently supported in VAAPI for Intel graphics cards.
+**VAAPI (Video Acceleration API)** is an open-source library and API specification, which provides access to graphics hardware acceleration capabilities for video processing. The following are currently supported in VAAPI for graphics cards.
 
 More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://01.org/vaapi).
 
@@ -126,4 +126,4 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |     <b>ffmpeg    |   106  | <b>112 |   51   |   x  |   72   |   12   |
 |       boost      |   1.2  |    x   |   3.6  |   x  |   3.5  |   9.6  |
 
-**Conclusions:** hardware encoding and decoding on Intel's iGPU are in most cases better than encoding and decoding the FFmpeg library (If libraries support the decoding and the encoding type)
+**Conclusions:** hardware encoding and decoding on iGPU are in most cases better than encoding and decoding the FFmpeg library (If libraries support the decoding and the encoding type)

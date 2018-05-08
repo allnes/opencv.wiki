@@ -114,8 +114,8 @@ Used video resolution - 1920x1080.
 |      ffmpeg      |  yes  |  yes  |  yes |  no  |  yes  | yes |
 
 ### Tables result
-
-boost = fps(gst-vaapi) / fps(ffmpeg)
+boost =  \frac{fps\left ( gst\_vaapi \right ) }{ fps\left ( ffmpeg \right ) }
+boost = fps(gst_vaapi) / fps(ffmpeg)
 
 #### Decode - MKV container
 

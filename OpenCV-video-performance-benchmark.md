@@ -81,11 +81,7 @@ Used video resolution - 1920x1080.
 
 ### Encode support tables
 
-'yes' - supported by
-
-'+/-' - requires further experiments
-
-'no'  - not supported
+**yes** - supported by; **+/-** - requires further experiments; **no** - not supported
 
 #### MKV container
 

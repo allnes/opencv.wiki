@@ -12,15 +12,6 @@ More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://01
 
 You can use the apt package management tools to update your local package index. Afterwards, you can download and install gstreamer's programs:
 
-#### Used infrastructure for benchmark
-
-| Unit type        | Value               |
-| ---------------- | ------------------- |
-| Operating system | Ubuntu 17.10 64-bit |
-| RAM              | 16Gb                |
-| CPU              | Intel® Core™ i5-6600 CPU @ 3.30GHz × 4 |
-| iGPU             | Intel® HD Graphics 530 (Skylake GT2) |
-
 #### Install GStreamer plugins
 <pre>sudo apt install libgstreamer1.0-dev \
 gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev \
@@ -78,6 +69,15 @@ writer_ffmpeg  << frame;
 ## Table results
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 Used video resolution - 1920x1080.
+
+### Used infrastructure for benchmark
+
+| Unit type        | Value               |
+| ---------------- | ------------------- |
+| Operating system | Ubuntu 17.10 64-bit |
+| RAM              | 16Gb                |
+| CPU              | Intel® Core™ i5-6600 CPU @ 3.30GHz × 4 |
+| iGPU             | Intel® HD Graphics 530 (Skylake GT2) |
 
 ### Support tables
 

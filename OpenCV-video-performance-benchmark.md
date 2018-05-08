@@ -22,12 +22,12 @@ You can use the apt package management tools to update your local package index.
 | iGPU             | Intel® HD Graphics 530 (Skylake GT2) |
 
 #### Install GStreamer plugins
-<pre>sudo apt install libgstreamer1.0-dev
-sudo apt install gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev
-sudo apt install gstreamer1.0-plugins-base libgstreamer-plugins-base1.0-dev
-sudo apt install gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-dev
-sudo apt install gstreamer1.0-libav
-sudo apt install gstreamer1.0-vaapi
+<pre>sudo apt install libgstreamer1.0-dev \
+gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev \
+gstreamer1.0-plugins-base libgstreamer-plugins-base1.0-dev \
+gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-dev \
+gstreamer1.0-libav \
+gstreamer1.0-vaapi
 </pre>
 
 #### Install Libav (FFmpeg) library

@@ -105,7 +105,7 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 |    <b>ffmpeg     |   244  | <b>322 |   159  |   x  | <b>190 |   309  |
 |       boost      |   1.5  |    x   |   2.4  |   x  |    x   |   1.3  |
 
-#### Encode tables result
+### Encode tables result
 'x' - is not supported pipeline
 
 #### MKV container

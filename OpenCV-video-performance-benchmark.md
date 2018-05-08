@@ -77,6 +77,7 @@ writer_ffmpeg  << frame;
 
 ## Table results
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
+Used video resolution - 1920x1080.
 
 ### Decode tables result
 'x' - is not supported pipeline

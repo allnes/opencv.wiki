@@ -79,11 +79,11 @@ writer_ffmpeg  << frame;
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 Used video resolution - 1920x1080.
 
-### Encode support tables
+### Support tables
 
 **yes** - supported by; **+/-** - requires further experiments; **no** - not supported
 
-#### MKV container
+#### Encode - MKV container
 
 | pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
 |:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
@@ -93,7 +93,7 @@ Used video resolution - 1920x1080.
 |     gst-vaapi    |  yes  |  +/-  |  yes |  yes |  yes  | yes |
 |      ffmpeg      |  yes  |  yes  |  +/- |  +/- |  yes  | yes |
 
-#### MP4\MOV container
+#### Encode - MP4\MOV container
 
 | pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
 |:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
@@ -103,7 +103,7 @@ Used video resolution - 1920x1080.
 |     gst-vaapi    |   no  |  +/-  |  yes |  yes |  yes  | yes |
 |      ffmpeg      |   no  |  +/-  |  yes |  +/- |  yes  | +/- |
 
-#### AVI container
+#### Encode - AVI container
 
 | pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
 |:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
@@ -113,11 +113,11 @@ Used video resolution - 1920x1080.
 |     gst-vaapi    |  yes  |  +/-  |  yes |  no  |  yes  | yes |
 |      ffmpeg      |  yes  |  yes  |  yes |  no  |  yes  | yes |
 
-### Decode tables result
+### Tables result
 
 boost = fps(gst-vaapi) / fps(ffmpeg)
 
-#### MKV container
+#### Decode - MKV container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg |   vp8  |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:------:|
@@ -125,7 +125,7 @@ boost = fps(gst-vaapi) / fps(ffmpeg)
 |    <b>ffmpeg     | <b>244 | <b>321 | <b>158 | <b>255 | <b>188 | <b>309 |
 |       boost      |  0.81  |    x   |  0.37  |  0.26  |    x   |  0.22  |
 
-#### MP4\MOV container
+#### Decode - MP4\MOV container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
@@ -133,7 +133,7 @@ boost = fps(gst-vaapi) / fps(ffmpeg)
 |    <b>ffmpeg     |   258  | <b>325 |   169  |   256  | <b>190 |  x  |
 |       boost      |   1.4  |    x   |   2.2  |   1.5  |    x   |  x  |
 
-#### AVI container
+#### Decode - AVI container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
@@ -141,11 +141,7 @@ boost = fps(gst-vaapi) / fps(ffmpeg)
 |    <b>ffmpeg     |   244  | <b>322 |   159  |   x  | <b>190 |   309  |
 |       boost      |   1.5  |    x   |   2.4  |   x  |    x   |   1.3  |
 
-### Encode tables result
-
-boost = fps(gst-vaapi) / fps(ffmpeg)
-
-#### MKV container
+#### Encode - MKV container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg |   vp8  |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:------:|
@@ -154,7 +150,7 @@ boost = fps(gst-vaapi) / fps(ffmpeg)
 |       boost      |   1.2  |    x   |   3.8  |   x   |    3   |  10.3  |
 
 
-#### MP4\MOV container
+#### Encode - MP4\MOV container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
@@ -164,7 +160,7 @@ boost = fps(gst-vaapi) / fps(ffmpeg)
 |       boost      |   x   |   x   |   3.8  |   x   |   3.1  |    x   |
 
 
-#### AVI container
+#### Encode - AVI container
 
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
 |:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|

@@ -78,26 +78,29 @@ writer_ffmpeg  << frame;
 ## Table results
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 
-#### Decode tables result
+### Decode tables result
 'x' - is not supported pipeline
 
-|     container    |   mkv  |        |        |        |        |        |
-|:----------------:|:------:|:------:|:------:|:------:|:------:|:------:|
+#### MKV container
+
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg |   vp8  |
+|:----------------:|:------:|:------:|:------:|:------:|:------:|:------:|
 |     gst-vaapi    |   198  |    x   |   59   |   66   |    x   |   68   |
 |    <b>ffmpeg     | <b>244 | <b>321 | <b>158 | <b>255 | <b>188 | <b>309 |
 |       boost      |  0.81  |    x   |  0.37  |  0.26  |    x   |  0.22  |
 
-|     container    |   mp4  |        |        |        |        |     |
-|:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
+#### MP4 container
+
 | pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
+|:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
 |     gst-vaapi    | <b>363 |    x   | <b>376 | <b>391 |    x   |  x  |
 |    <b>ffmpeg     |   258  | <b>325 |   169  |   256  | <b>190 |  x  |
 |       boost      |   1.4  |    x   |   2.2  |   1.5  |    x   |  x  |
 
-|     container    |   avi  |        |        |      |        |        |
-|:----------------:|:------:|:------:|:------:|:----:|:------:|:------:|
-| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  | h265 |  mjpeg |   vp8  |
+#### AVI container
+
+| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
+|:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
 |     gst-vaapi    | <b>362 |    x   | <b>374 |   x  |    x   | <b>386 |
 |    <b>ffmpeg     |   244  | <b>322 |   159  |   x  | <b>190 |   309  |
 |       boost      |   1.5  |    x   |   2.4  |   x  |    x   |   1.3  |
@@ -105,23 +108,29 @@ In this topic, the results of the work of the pipelines are presented. Unit of m
 #### Encode tables result
 'x' - is not supported pipeline
 
-|     container    |   mkv  |        |        |       |        |        |
-|:----------------:|:------:|:------:|:------:|:-----:|:------:|:------:|
-| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265 |  mjpeg |   vp8  |
+#### MKV container
+
+| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg |   vp8  |
+|:----------------:|:------:|:------:|:------:|:------:|:------:|:------:|
 |     gst-vaapi    | <b>123 |    x   | <b>193 | <b>69 | <b>216 | <b>124 |
 |     <b>ffmpeg    |   106  | <b>111 |   51   |   x   |   72   |   12   |
 |       boost      |   1.2  |    x   |   3.8  |   x   |    3   |  10.3  |
 
-|     container    |  mp4  |       |        |       |        |        |
-|:----------------:|:-----:|:-----:|:------:|:-----:|:------:|:------:|
+
+#### MP4 container
+
+| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
+|:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
 | pipeline \ codec | mpeg2 | mpeg4 |  h264  |  h265 |  mjpeg |   vp8  |
 |     gst-vaapi    |   x   |   x   | <b>194 | <b>70 | <b>223 | <b>108 |
 |     <b>ffmpeg    |   x   |   x   |   51   |   x   |   72   |    x   |
 |       boost      |   x   |   x   |   3.8  |   x   |   3.1  |    x   |
 
-|     container    |   avi  |        |        |      |        |        |
-|:----------------:|:------:|:------:|:------:|:----:|:------:|:------:|
-| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  | h265 |  mjpeg |   vp8  |
+
+#### AVI container
+
+| pipeline \ codec |  mpeg2 |  mpeg4 |  h264  |  h265  |  mjpeg | vp8 |
+|:----------------:|:------:|:------:|:------:|:------:|:------:|:---:|
 |     gst-vaapi    | <b>123 |    x   | <b>185 |   x  | <b>252 | <b>115 |
 |     <b>ffmpeg    |   106  | <b>112 |   51   |   x  |   72   |   12   |
 |       boost      |   1.2  |    x   |   3.6  |   x  |   3.5  |   9.6  |

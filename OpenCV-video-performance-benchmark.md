@@ -93,7 +93,7 @@ writer  << frame;
 ...
 </pre>
 
-| pipeline  | encode                         |
+| pipeline  | encode plugin                  |
 |-----------|--------------------------------|
 | gst-basic | x264enc, mpeg2enc, vp8enc ...  |
 | gst-vaapi | vaapih264enc, vaapih265enc ... |

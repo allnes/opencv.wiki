@@ -39,7 +39,7 @@ Source code for custom pipeline [this](https://github.com/opencv/opencv/blob/mas
 
 What are the pipelines?
 
-#### Default pipelines
+### Default pipelines has the form
 
 - GSatreamer default pipeline looks like this
 <pre>VideoCapture capture(file_name, CAP_GSTREAMER);
@@ -63,9 +63,7 @@ writer  << frame;
 ...
 </pre>
 
-#### Custom pipelines
-
-Custom pipeline has the form
+### Custom pipelines has the form
 
 _**For decode**_:
 

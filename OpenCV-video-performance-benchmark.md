@@ -67,7 +67,7 @@ writer  << frame;
 
 _**For decode**_:
 
-<pre>// pipeline = src -> demux > decode -> sink
+<pre>// pipeline = src -> demux -> decode -> sink
 VideoCapture capture(pipeline, CAP_FFMPEG);
 
 ...
@@ -84,7 +84,7 @@ capture >> frame;
 
 _**For encode**_:
 
-<pre>// pipeline = src -> encode > mux -> sink
+<pre>// pipeline = src -> encode -> mux -> sink
 VideoWriter writer(pipeline, CAP_FFMPEG, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
 
 ...

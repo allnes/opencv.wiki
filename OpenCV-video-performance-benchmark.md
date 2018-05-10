@@ -33,37 +33,77 @@ make -j4</pre>
 
 
 ## Use sample
-#### Run custom pipeline
+### Run custom pipeline
 
 Source code for custom pipeline [this](https://github.com/opencv/opencv/blob/master/samples/cpp/gstreamer_pipeline.cpp)
 
 What are the pipelines?
 
-|    name   |              decode pipeline              |               encode pipeline               |
-|:---------:|:-----------------------------------------:|:-------------------------------------------:|
-|  default  |         opencv's default pipeline         |          opencv's default pipeline          |
-| gst-basic | src -> matroskademux -> decodebin -> sink |       src -> x265enc -> qtmux -> sink       |
-| gst-vaapi |  src -> qtdemux -> vaapidecodebin -> sink |  src -> vaapih264enc -> matroskamux -> sink |
-| gst-libav |   src -> avidemux  -> avdec_vp8 -> sink   | src -> avenc_mpeg2video -> avimux -> sink |
-|   ffmpeg  |          opencv's ffmpeg pipeline         |           opencv's ffmpeg pipeline          |
+#### Default pipelines
+
+- GSatreamer default pipeline looks like this
+<pre>VideoCapture capture(file_name, CAP_GSTREAMER);
+VideoWriter writer(file_name, CAP_GSTREAMER, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
+
+...
+Mat frame;
+capture >> frame;
+writer  << frame;
+...
+</pre>
+
+- FFMpeg default pipeline looks like this
+<pre>VideoCapture capture(file_name, CAP_FFMPEG);
+VideoWriter writer(file_name, CAP_FFMPEG, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
+
+...
+Mat frame;
+capture >> frame;
+writer  << frame;
+...
+</pre>
+
+#### Custom pipelines
+
+Custom pipeline has the form
+
+_**For decode**_:
+
+<pre>// pipeline = src -> demux > decode -> sink
+VideoCapture capture(pipeline, CAP_FFMPEG);
+
+...
+Mat frame;
+capture >> frame;
+...
+</pre>
+
+| pipeline  | decode plugin                |
+|-----------|------------------------------|
+| gst-basic | decodebin                    |
+| gst-vaapi | vaapidecodebin               |
+| gst-libav | avdec_h264, avdec_mpeg4, ... |
+
+_**For encode**_:
+
+<pre>// pipeline = src -> encode > mux -> sink
+VideoWriter writer(pipeline, CAP_FFMPEG, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
+
+...
+Mat frame;
+writer  << frame;
+...
+</pre>
+
+| pipeline  | encode                         |
+|-----------|--------------------------------|
+| gst-basic | x264enc, mpeg2enc, vp8enc ...  |
+| gst-vaapi | vaapih264enc, vaapih265enc ... |
+| gst-libav | avenc_h264, avenc_mpeg4, ...   |
 
 ##### Example for run custom pipeline:
 <pre>./example_cpp_gstreamer_pipeline -m=decode -p=gst-vaapi -fm -ct=avi -cd=h264 -f=morning.avi
 ./example_cpp_gstreamer_pipeline -m=encode -fps=24 -vr=4k -p=gst-libav -ct=mkv -cd=h265 -f=/doc/home_video.avi
-</pre>
-
-#### Example for default pipeline
-<pre>VideoCapture capture_gst(file_name, CAP_GSTREAMER);
-VideoCapture capture_ffmpeg(file_name, CAP_FFMPEG);
-
-VideoWriter writer_gst(file_name, CAP_GSTREAMER, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
-VideoWriter writer_ffmpeg(file_name, CAP_FFMPEG, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
-
-Mat frame;
-capture_gst    >> frame;
-capture_ffmpeg >> frame;
-writer_gst     << frame;
-writer_ffmpeg  << frame;
 </pre>
 
 ## Table results

@@ -4,7 +4,7 @@ In this experiment, two libraries (Libva (VA-API) and FFmpeg) are compared for e
 
 **FFmpeg** is a free software project, the product of which is a vast software suite of libraries and programs for handling video, audio, and other multimedia files and streams.
 
-**VAAPI (Video Acceleration API)** is an open-source library and API specification, which provides access to graphics hardware acceleration capabilities for video processing. The following are currently supported in VAAPI for graphics cards.
+**VAAPI (Video Acceleration API)** is an open-source library and API specification, which provides access to graphics hardware acceleration capabilities for video processing. 
 
 More information about [FFmpeg](https://www.ffmpeg.org/) and [VA-API](https://01.org/vaapi).
 

@@ -37,11 +37,6 @@ This benchmark is part of the OpenCV library, so building a library is required 
 <pre>cmake -D BUILD_EXAMPLES=ON -D WITH_GSTREAMER=ON -D WITH_FFMPEG=ON path_to_opencv_source
 make -j4</pre>
 
-> ms: this section should be slightly restructured:
->    ### Using the tool -> examples of command line, supported codecs, major parameters - mode
->    #### Basic mode -> passing filename to OpenCV
->    #### Advanced mode (custom GStreamer pipeline) -> passing pipeline description to OpenCV
-
 ### Using the tool
 
 For the experiment we used containers (mkv, mp4, mov, avi) 
@@ -165,16 +160,7 @@ writer  << frame;
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 Used video resolution - 1920x1080.
 
-### Used infrastructure for benchmark
-
-> ms: this section should be compacted to a single line
-
-| Unit type        | Value               |
-| ---------------- | ------------------- |
-| Operating system | Ubuntu 17.10 64-bit |
-| RAM              | 16Gb                |
-| CPU              | Intel® Core™ i5-6600 CPU @ 3.30GHz × 4 |
-| iGPU             | Intel® HD Graphics 530 (Skylake GT2) |
+We used Ubuntu 17.10 64-bit with a CPU - Intel® Core™ i5-6600 CPU @ 3.30GHz × 4 and a iGPU - Intel® HD Graphics 530 (Skylake GT2), as well as 16Gb RAM
 
 ### Tables result
 

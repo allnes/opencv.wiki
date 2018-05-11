@@ -169,7 +169,7 @@ We used Ubuntu 17.10 64-bit with a CPU - Intel® Core™ i5-6600 CPU @ 3.30GHz �
 > ms: last column can show achieved max performance gain achieved by moving processing to GPU
 > ms: values used for relative performance computation can be marked **bold**
 > ms: it is better to use markdown `**word**` format for **bold** text
->                 default-ffmpeg     default-gstreamer     gst-vaapi     gst-libav    GPU vs CPU
+>                 default-ffmpeg     default-gstreamer     gst-vaapi     gst-libav    CPU + iGPU vs CPU
 > avi/mpeg2          xxx / xxx           xxx / xxx                                       x0.8
 > avi/h264                                                                               x1.4
 > mp4/h264

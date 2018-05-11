@@ -45,14 +45,14 @@ Some of combinations of media codec - media container
 did not work well in our environment or worked with limitations.
 The following configurations are not working:
 
-| container |     codec     |  pipeline |  mode  |
-|:---------:|:-------------:|:---------:|:------:|
-|    mkv    |     mjpeg     | gst-libav | decode |
-|    all    |  mpeg4  mjpeg | gst-vaapi | decode |
-|    mp4    |      vp8      |    all    | decode |
-|    avi    |      h265     |    all    |   all  |
-|    all    | h264 h265 vp8 | gst-libav | encode |
-|  mp4 mov  |     mpeg2     |    all    | encode |
+| container    |     codec         |  pipeline |  mode  |
+|:------------:|:-----------------:|:---------:|:------:|
+|    mkv       |     mjpeg         | gst-libav | decode |
+|    all       |  mpeg4 / mjpeg    | gst-vaapi | decode |
+|    mp4       |      vp8          |    all    | decode |
+|    avi       |      h265         |    all    |   all  |
+|    all       | h264 / h265 / vp8 | gst-libav | encode |
+|  mp4 /  mov  |     mpeg2         |    all    | encode |
 
 #### Basic mode
 

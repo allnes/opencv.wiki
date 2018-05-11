@@ -43,6 +43,22 @@ make -j4</pre>
 >    #### Advanced mode (custom GStreamer pipeline) -> passing pipeline description to OpenCV
 
 ### Using the tool
+
+For the experiment we used containers (mkv, mp4, mov, avi) 
+and codecs (mpeg2, mpeg4, h264, h265, mjpeg, vp8).
+Some of combinations of media codec - media container 
+did not work well in our environment or worked with limitations.
+The following configurations are not working:
+
+| container |     codec     |  pipeline |  mode  |
+|:---------:|:-------------:|:---------:|:------:|
+|    mkv    |     mjpeg     | gst-libav | decode |
+|    all    |  mpeg4  mjpeg | gst-vaapi | decode |
+|    mp4    |      vp8      |    all    | decode |
+|    avi    |      h265     |    all    |   all  |
+|    all    | h264 h265 vp8 | gst-libav | encode |
+|  mp4 mov  |     mpeg2     |    all    | encode |
+
 #### Basic mode
 
 ***
@@ -159,75 +175,6 @@ Used video resolution - 1920x1080.
 | RAM              | 16Gb                |
 | CPU              | Intel® Core™ i5-6600 CPU @ 3.30GHz × 4 |
 | iGPU             | Intel® HD Graphics 530 (Skylake GT2) |
-
-### Support tables
-
-> ms: I think this section could be presented in simple text form:
->
->   Some of combinations of media codec - media container did not work well in our environment or worked with limitations. For example mjpeg video in matroska container did not work in several configurations.
->   ... etc
-
-**yes** - supported by; **+/-** - requires further experiments; **no** - not supported
-
-#### Decode - MKV container
-
-| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
-|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
-|      default     |  yes  |  yes  |  yes |  yes |  yes  | yes |
-|     gst-basic    |  yes  |  yes  |  yes |  yes |  yes  | yes |
-|     gst-libav    |  yes  |  yes  |  yes |  yes |   no  | yes |
-|     gst-vaapi    |  yes  |   no  |  yes |  yes |   no  | yes |
-|      ffmpeg      |  yes  |  yes  |  yes |  yes |  yes  | yes |
-
-#### Decode - MP4\MOV container
-
-| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg |         vp8         |
-|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:-------------------:|
-|      default     |  yes  |  yes  |  yes |  yes |  yes  |  no(mp4) \ yes(mov) |
-|     gst-basic    |  yes  |  yes  |  yes |  yes |  yes  |  no(mp4) \ yes(mov) |
-|     gst-libav    |  yes  |  yes  |  yes |  yes |  yes  |  no(mp4) \ yes(mov) |
-|     gst-vaapi    |  yes  |   no  |  yes |  yes |   no  |  no(mp4) \ yes(mov) |
-|      ffmpeg      |  yes  |  yes  |  yes |  yes |  yes  |  no(mp4) \ yes(mov) |
-
-#### Decode - AVI container
-
-| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
-|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
-|      default     |  yes  |  yes  |  yes |  no  |  yes  | yes |
-|     gst-basic    |  yes  |  yes  |  yes |  no  |  yes  | yes |
-|     gst-libav    |  yes  |  yes  |  yes |  no  |  yes  | yes |
-|     gst-vaapi    |  yes  |   no  |  yes |  no  |   no  | yes |
-|      ffmpeg      |  yes  |  yes  |  yes |  no  |  yes  | yes |
-
-#### Encode - MKV container
-
-| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
-|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
-|      default     |  yes  |  yes  |  yes |  +/- |  yes  | yes |
-|     gst-basic    |  yes  |  +/-  |  yes |  yes |  yes  | yes |
-|     gst-libav    |  yes  |  yes  |  no  |  no  |  yes  |  no |
-|     gst-vaapi    |  yes  |  +/-  |  yes |  yes |  yes  | yes |
-|      ffmpeg      |  yes  |  yes  |  +/- |  +/- |  yes  | yes |
-
-#### Encode - MP4\MOV container
-
-| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
-|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
-|      default     |   no  |  +/-  |  +/- |  +/- |  +/-  | +/- |
-|     gst-basic    |   no  |  +/-  |  yes |  yes |  yes  | yes |
-|     gst-libav    |   no  |  yes  |  no  |  no  |  yes  |  no |
-|     gst-vaapi    |   no  |  +/-  |  yes |  yes |  yes  | yes |
-|      ffmpeg      |   no  |  +/-  |  yes |  +/- |  yes  | +/- |
-
-#### Encode - AVI container
-
-| pipeline \ codec | mpeg2 | mpeg4 | h264 | h265 | mjpeg | vp8 |
-|:----------------:|:-----:|:-----:|:----:|:----:|:-----:|:---:|
-|      default     |  yes  |  yes  |  yes |  no  |  yes  | yes |
-|     gst-basic    |  yes  |  +/-  |  yes |  no  |  yes  | yes |
-|     gst-libav    |  yes  |  yes  |  no  |  no  |  yes  |  no |
-|     gst-vaapi    |  yes  |  +/-  |  yes |  no  |  yes  | yes |
-|      ffmpeg      |  yes  |  yes  |  yes |  no  |  yes  | yes |
 
 ### Tables result
 

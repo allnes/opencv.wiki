@@ -1,11 +1,6 @@
 ## Introduction
 
-> ms: we wanted to compare CPU and GPU video decoding performance/usability using interfaces provided by OpenCV
-> ms: we used FFMpeg for CPU processing (OpenCV does not support HW acceleration with FFmpeg yet)
-> ms: we used GStreamer for both CPU and GPU processing by customizing processing pipeline
-> ms: for HW acceleration we use VA-API via GStreamer plugin
-
-In this experiment, two libraries (Libava (VAAPI) and FFmpeg) are compared for software and hardware encoding and decoding using GStreamer plug-ins.
+In this experiment, performance (encoding and decoding video files) and ease of use of the OpenCV library for CPU and iGPU were studied. For this purpose, the libraries libva (VA-API) and libav (FFmpeg) were used. libav (FFmpeg) was used for processing on CPU, because OpenCV does not support hardware acceleration on iGPU with libav. And to build a heterogeneous pipeline (CPU + iGPU), you needed a libva library and GStreamer framework with VA-API.
 
 **FFmpeg** is a free software project, the product of which is a vast software suite of libraries and programs for handling video, audio, and other multimedia files and streams.
 

@@ -1,6 +1,6 @@
 ## Introduction 
 
-In this experiment, two libraries (Libva (VA-API) and FFmpeg) are compared for encoding and decoding performance using GStreamer plug-ins.
+In this experiment, two libraries (Libava (VAAPI) and FFmpeg) are compared for software and hardware encoding and decoding using GStreamer plug-ins.
 
 **FFmpeg** is a free software project, the product of which is a vast software suite of libraries and programs for handling video, audio, and other multimedia files and streams.
 

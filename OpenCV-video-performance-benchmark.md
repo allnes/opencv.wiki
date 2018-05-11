@@ -45,29 +45,49 @@ make -j4</pre>
 ### Using the tool
 #### Basic mode
 
-> ms: we wanted to add command line paramter needed to enable each mode
-
-- GSatreamer default pipeline looks like this
+GStreamer default decode pipeline looks like this
 <pre>VideoCapture capture(file_name, CAP_GSTREAMER);
-VideoWriter writer(file_name, CAP_GSTREAMER, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
-
 ...
 Mat frame;
 capture >> frame;
+...
+</pre>
+
+and its call in the benchmark program
+```<pre>./example_cpp_gstreamer_pipeline -m=decode -p=default -fm -f=morning.avi```
+
+GStreamer default encode pipeline looks like this
+<pre>VideoWriter writer(file_name, CAP_GSTREAMER, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
+...
+Mat frame;
 writer  << frame;
 ...
 </pre>
 
-- FFMpeg default pipeline looks like this
+and its call in the benchmark program
+```<pre>./example_cpp_gstreamer_pipeline -m=encode -p=default -cd=h264 -vr=1080p -fps=30 -f=morning.avi```
+
+FFmpeg default decode pipeline looks like this
 <pre>VideoCapture capture(file_name, CAP_FFMPEG);
-VideoWriter writer(file_name, CAP_FFMPEG, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
-
 ...
 Mat frame;
 capture >> frame;
+...
+</pre>
+
+and its call in the benchmark program
+```<pre>./example_cpp_gstreamer_pipeline -m=decode -p=ffmpeg -fm -f=morning.avi```
+
+FFmpeg default encode pipeline looks like this
+<pre>VideoWriter writer(file_name, CAP_FFMPEG, VideoWriter::fourcc('H','2','6','4'), 30, Size(1920, 1080), true);
+...
+Mat frame;
 writer  << frame;
 ...
 </pre>
+
+and its call in the benchmark program
+```<pre>./example_cpp_gstreamer_pipeline -m=encode -p=ffmpeg -cd=h264 -vr=1080p -fps=30 -f=morning.avi```
 
 #### Advanced mode
 

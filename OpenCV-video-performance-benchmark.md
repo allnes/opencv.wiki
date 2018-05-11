@@ -24,29 +24,26 @@ gstreamer1.0-vaapi
 #### Install Libav (FFmpeg) library
 ```sudo apt install libavcodec-dev```
 
-## Building benchmark tool
+## Benchmark tool
 
-> ms: this section should be slightly restructured:
->    ## Benchmark tool -> what is it? where is it?
->    ### Building the tool -> small instruction
->    ### Using the tool -> examples of command line, supported codecs, major parameters - mode
->    #### Basic mode -> passing filename to OpenCV
->    #### Advanced mode (custom GStreamer pipeline) -> passing pipeline description to OpenCV
+This is a program with which you can create a pipeline for encoding and decoding a video file and see the processing performance of frames per second.
+
+Find the source code for this program [here](https://github.com/opencv/opencv/blob/master/samples/cpp/gstreamer_pipeline.cpp)
+
+### Building the tool 
 
 This benchmark is part of the OpenCV library, so building a library is required to build the benchmark  with a parameter _BUILD_EXAMPLES_, _WITH_GSTREAMER_, _WITH_FFMPEG_ that the coding modes work correctly.
 
 <pre>cmake -D BUILD_EXAMPLES=ON -D WITH_GSTREAMER=ON -D WITH_FFMPEG=ON path_to_opencv_source
 make -j4</pre>
 
+> ms: this section should be slightly restructured:
+>    ### Using the tool -> examples of command line, supported codecs, major parameters - mode
+>    #### Basic mode -> passing filename to OpenCV
+>    #### Advanced mode (custom GStreamer pipeline) -> passing pipeline description to OpenCV
 
-## Use sample
-### Run custom pipeline
-
-Source code for custom pipeline [this](https://github.com/opencv/opencv/blob/master/samples/cpp/gstreamer_pipeline.cpp)
-
-What are the pipelines?
-
-### Default pipelines has the form
+### Using the tool
+#### Basic mode
 
 > ms: we wanted to add command line paramter needed to enable each mode
 
@@ -72,7 +69,7 @@ writer  << frame;
 ...
 </pre>
 
-### Custom pipelines has the form
+#### Advanced mode
 
 _**For decode**_:
 
@@ -113,9 +110,7 @@ writer  << frame;
 ./example_cpp_gstreamer_pipeline -m=encode -fps=24 -vr=4k -p=gst-libav -ct=mkv -cd=h265 -f=/doc/home_video.avi
 </pre>
 
-## Table results
-
-> ms: this section should be called 'Results'
+## Results
 
 In this topic, the results of the work of the pipelines are presented. Unit of measure - fps.
 Used video resolution - 1920x1080.

@@ -164,21 +164,21 @@ We used Ubuntu 17.10 64-bit with a CPU - Intel® Core™ i5-6600 CPU @ 3.30GHz �
 
 boost = fps(vaapi) / max{ fps(gst_libav), fps(ffmpeg) }
 
-| container/codec | gstreamer-default | gstreamer-libav | gstreamer-vaapi |  ffmpeg | CPU + iGPU vs. CPU |
-|:---------------:|:-----------------:|:---------------:|:---------------:|:-------:|:------------------:|
-|    mkv/mpeg2    |       76/70       |      266/81     |     198/124     | 244/106 |     x0.74/x1.17    |
-|     mkv/h264    |       58/74       |      126/-      |      59/193     |  158/51 |     x0.37/x3.78    |
-|     mkv/h265    |        65/-       |      185/-      |       65/-      |  255/-  |       x0.26/-      |
-|    mkv/mjpeg    |        -/85       |      -/238      |      -/216      |   -/72  |       -/x0.91      |
-|     mkv/vp8     |       68/61       |      226/-      |      68/124     |  309/12 |    x0.22/x10.33    |
-|  mp4/mov/mpeg2  |       111/-       |      343/-      |      364/-      |  258/-  |       x1.06/-      |
-|   mp4/mov/h264  |       57/48       |      167/-      |     376/194     |  169/51 |      x2.2/x3.8     |
-|   mp4/mov/h265  |        66/-       |      233/-      |      391/-      |  256/-  |       x1.5/-       |
-|  mp4/mov/mjpeg  |        -/82       |      -/241      |      -/223      |   -/72  |       -/x0.93      |
-|    avi/mpeg2    |       144/71      |      306/81     |     328/123     | 243/106 |     x1.07/x1.16    |
-|     avi/h264    |       60/74       |      140/-      |     373/185     |  159/50 |      x2.4/x3.7     |
-|    avi/mjpeg    |        -/84       |      -/230      |      -/252      |   -/73  |       -/x1.1       |
-|     avi/vp8     |       68/60       |      299/-      |     386/115     |  309/12 |     x1.3/x9.58     |
+| container/codec  dec/enc | gstreamer-default | gstreamer-libav | gstreamer-vaapi |  ffmpeg | CPU + iGPU vs. CPU |
+|:------------------------:|:-----------------:|:---------------:|:---------------:|:-------:|:------------------:|
+|         mkv/mpeg2        |       76/70       |      266/81     |     198/124     | 244/106 |     x0.74/x1.17    |
+|         mkv/h264         |       58/74       |      126/-      |      59/193     |  158/51 |     x0.37/x3.78    |
+|         mkv/h265         |        65/-       |      185/-      |       65/-      |  255/-  |       x0.26/-      |
+|         mkv/mjpeg        |        -/85       |      -/238      |      -/216      |   -/72  |       -/x0.91      |
+|          mkv/vp8         |       68/61       |      226/-      |      68/124     |  309/12 |    x0.22/x10.33    |
+|       mp4/mov/mpeg2      |       111/-       |      343/-      |      364/-      |  258/-  |       x1.06/-      |
+|       mp4/mov/h264       |       57/48       |      167/-      |     376/194     |  169/51 |      x2.2/x3.8     |
+|       mp4/mov/h265       |        66/-       |      233/-      |      391/-      |  256/-  |       x1.5/-       |
+|       mp4/mov/mjpeg      |        -/82       |      -/241      |      -/223      |   -/72  |       -/x0.93      |
+|         avi/mpeg2        |       144/71      |      306/81     |     328/123     | 243/106 |     x1.07/x1.16    |
+|         avi/h264         |       60/74       |      140/-      |     373/185     |  159/50 |      x2.4/x3.7     |
+|         avi/mjpeg        |        -/84       |      -/230      |      -/252      |   -/73  |       -/x1.1       |
+|          avi/vp8         |       68/60       |      299/-      |     386/115     |  309/12 |     x1.3/x9.58     |
 
 **Conclusions:** hardware encoding and decoding on iGPU are in most cases better than encoding and decoding the FFmpeg library (If libraries support the decoding and the encoding type)
 

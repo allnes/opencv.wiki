@@ -180,7 +180,4 @@ boost = fps(vaapi) / max{ fps(gst_libav), fps(ffmpeg) }
 |          avi/mjpeg         |        -/84       |      -/230      |      -/252      |   -/73  |       -/x1.1       |
 |           avi/vp8          |       68/60       |      299/-      |     386/115     |  309/12 |     x1.3/x9.58     |
 
-**Conclusions:** hardware encoding and decoding on iGPU are in most cases better than encoding and decoding the FFmpeg library (If libraries support the decoding and the encoding type)
-
-> ms: it is better to state that performance can be increased by moving some decoding/encoding tasks to GPU
-> ms: and that it can be achieved by writing manual GStreamer pipelines
+**Conclusions:** When transferring some of calculations to iGPU, there was a noticeable acceleration in some configurations. Such configurations were obtained with help of pipelines built using the GStreamer framework.
